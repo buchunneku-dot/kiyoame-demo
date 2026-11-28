@@ -10,12 +10,12 @@ The game is built in Unity 6 (URP) with a cel-shaded look. This repository holds
 
 ## Demo video
 
-The 54-second demo is attached to the [latest release](https://github.com/buchunneku-dot/kiyoame-demo/releases/latest). It was captured in engine and shows the town by day and by night, a few interiors, and two stretches of rhythm play.
+The 90-second demo is attached to the [latest release](https://github.com/buchunneku-dot/kiyoame-demo/releases/latest). It was captured in engine and set to the song **Ams**. It shows the town by day and by night, in clear weather and in the rain, the station and the Motomachi streets with their residents, a few interiors, and two stretches of rhythm play.
 
 | | | |
 |---|---|---|
-| ![City flight](media/city-flight.jpg) | ![Old town in the rain](media/old-town-rain.jpg) | ![Konbini](media/konbini.jpg) |
-| ![AME BAR](media/ame-bar.jpg) | ![Izakaya](media/izakaya.jpg) | ![Night bay](media/night-bay.jpg) |
+| ![City flight](media/city-flight.jpg) | ![Record shop in the rain](media/record-shop-rain.jpg) | ![Motomachi at dusk](media/motomachi-dusk.jpg) |
+| ![Underground shopping street](media/underground.jpg) | ![AME BAR](media/ame-bar.jpg) | ![Night bay](media/night-bay.jpg) |
 
 ## Web prototype
 
