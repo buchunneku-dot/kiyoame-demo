@@ -6,7 +6,7 @@
 
 The current Unity prototype includes a navigable city, a railway network, district discovery, story interactions and an integrated rhythm mode. This repository documents the project and contains an earlier browser implementation of the rhythm system and its chart editor.
 
-[December 2026 demo video](https://github.com/buchunneku-dot/kiyoame-demo/releases/tag/v0.2-demo) · [Browser rhythm prototype](https://buchunneku-dot.github.io/kiyoame-demo/) · [Chart editor](https://buchunneku-dot.github.io/kiyoame-demo/play/editor.html)
+[December 2026 MV (1440p)](https://github.com/buchunneku-dot/kiyoame-demo/releases/tag/v0.4-mv) · [Browser rhythm prototype](https://buchunneku-dot.github.io/kiyoame-demo/) · [Chart editor](https://buchunneku-dot.github.io/kiyoame-demo/play/editor.html)
 
 ## World and exploration
 
@@ -73,7 +73,7 @@ The editor runs the rhythm engine's chart validation and autoplay checks as the 
 | Artifact | Scope |
 |---|---|
 | Current Unity / Windows prototype | December 2026. City exploration, railway travel, story interactions and integrated rhythm gameplay. A current desktop build is not distributed through this repository yet. |
-| [December 2026 portfolio demo](https://github.com/buchunneku-dot/kiyoame-demo/releases/tag/v0.2-demo) | An 89-second showcase of the browser rhythm prototype, chart authoring and validation workflow, and current Unity city exploration. |
+| [December 2026 MV (1440p)](https://github.com/buchunneku-dot/kiyoame-demo/releases/tag/v0.4-mv) | A 106-second showcase cut to Ams, the original soundtrack, combining the browser rhythm prototype and chart editor with current Unity city exploration, railways and weather. |
 | [November in-engine video](https://github.com/buchunneku-dot/kiyoame-demo/releases/tag/v0.1-demo) | An earlier 90-second demonstration of the harbour town, weather, lighting, interiors and rhythm gameplay. |
 | [Browser rhythm prototype](https://buchunneku-dot.github.io/kiyoame-demo/) | The earlier standalone rhythm system, with two original songs and Standard/Showcase charts for each. |
 | [Browser chart editor](https://buchunneku-dot.github.io/kiyoame-demo/play/editor.html) | Chart authoring, validation, preview and playtesting for the standalone rhythm prototype. |
