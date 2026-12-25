@@ -18,16 +18,27 @@ Kiyoame is built around a harbour town of approximately 470 × 420 m, within a w
 - **Navigation:** a live minimap and city map provide route guidance across streets, pavements, station stairs and transfers.
 - **Presentation:** a custom toon shader, changing daylight and weather, left-hand road traffic, working trains and district-specific ambient soundscapes establish the visual and acoustic character of the city.
 
+### December 2026 in-engine screenshots
+
 | | | |
 |---|---|---|
-| ![Harbour and city](media/city-flight.jpg) | ![Record shop in the rain](media/record-shop-rain.jpg) | ![Motomachi at dusk](media/motomachi-dusk.jpg) |
-| ![Underground shopping street](media/underground.jpg) | ![AME BAR](media/ame-bar.jpg) | ![Night bay](media/night-bay.jpg) |
+| [![Harbour city and railway network](media/2026-12/bay-aerial.jpg)](media/2026-12/bay-aerial.jpg)<br>Harbour city and railway network | [![City skyline at sunset](media/2026-12/central-sunset.jpg)](media/2026-12/central-sunset.jpg)<br>City skyline at sunset | [![Waterfront and elevated infrastructure](media/2026-12/harbour-quay.jpg)](media/2026-12/harbour-quay.jpg)<br>Waterfront and elevated infrastructure |
+| [![Brick quarter and clock tower](media/2026-12/brick-clock.jpg)](media/2026-12/brick-clock.jpg)<br>Brick quarter and clock tower | [![Central station plaza in the rain](media/2026-12/central-station.jpg)](media/2026-12/central-station.jpg)<br>Central station plaza in the rain | [![Elevated railway platform](media/2026-12/rail-platform.jpg)](media/2026-12/rail-platform.jpg)<br>Elevated railway platform |
+| [![Old town avenue and pagoda](media/2026-12/old-town-avenue.jpg)](media/2026-12/old-town-avenue.jpg)<br>Old town avenue and pagoda | [![Shopping street at blue hour](media/2026-12/rainy-shopping-street.jpg)](media/2026-12/rainy-shopping-street.jpg)<br>Shopping street at blue hour | [![Illuminated shopfronts and wet pavement](media/2026-12/night-shopfronts.jpg)](media/2026-12/night-shopfronts.jpg)<br>Illuminated shopfronts and wet pavement |
 
-*Images are from the earlier showcase build.*
+*Captured in the December 22 Windows prototype. Select an image to view it at full resolution.*
+
+### Player navigation
+
+![Third-person exploration, minimap and route guidance](media/2026-12/player-navigation.jpg)
+
+*Live third-person exploration with the minimap, active destination and ground-level route markers.*
 
 ## Rhythm gameplay
 
 ![Trackless rhythm gameplay](media/rhythm-1.jpg)
+
+*Standalone browser rhythm prototype.*
 
 The rhythm system uses a continuous horizontal playfield with two overlapping note layers, rather than fixed lanes. Notes occupy variable-width regions across 24 cells and converge on a shared judgement line. The system supports taps, holds, slides, drags, flows, Ex notes and linked pairs across layers.
 
@@ -38,6 +49,8 @@ The results screen reports score, combo, judgement counts, timing distribution, 
 ## Chart editor
 
 ![Chart editor](media/chart-editor.jpg)
+
+*Standalone browser chart editor.*
 
 The desktop browser editor supports both layers and all note types. Charts can be authored and imported, edited on a beat grid, previewed with audio and hit sounds, and tested from arbitrary positions.
 
