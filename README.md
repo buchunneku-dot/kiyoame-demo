@@ -2,123 +2,108 @@
 
 ![Kiyoame](media/poster.jpg)
 
-**Kiyoame** is a work-in-progress game that mixes a small open world with a rhythm game. You explore Kiyoame, a rainy Japanese harbour town with a bay, a river and hills to the north, and play its music in a two-layer rhythm mode with no lanes.
+**Kiyoame** is an independently developed open-world rhythm game set in a fictional Japanese coastal city. Built with Unity 6 and the Universal Render Pipeline (URP), it combines urban exploration, railway travel, narrative progression and a trackless, two-layer rhythm system.
 
-The game is built in Unity 6 (URP) with a cel-shaded look. This repository holds the **demo video** and a **playable web prototype** of the rhythm mode.
+The current Unity prototype includes a navigable city, a railway network, district discovery, story interactions and an integrated rhythm mode. This repository documents the project and contains an earlier browser implementation of the rhythm system and its chart editor.
 
-**[Play the web prototype in your browser](https://buchunneku-dot.github.io/kiyoame-demo/)** · **[Open the chart editor](https://buchunneku-dot.github.io/kiyoame-demo/play/editor.html)** · **[Watch the demo video](https://github.com/buchunneku-dot/kiyoame-demo/releases/latest)**
+[November gameplay video](https://github.com/buchunneku-dot/kiyoame-demo/releases/tag/v0.1-demo) · [Browser rhythm prototype](https://buchunneku-dot.github.io/kiyoame-demo/) · [Chart editor](https://buchunneku-dot.github.io/kiyoame-demo/play/editor.html)
 
-## Demo video
+## World and exploration
 
-The 90-second demo is attached to the [latest release](https://github.com/buchunneku-dot/kiyoame-demo/releases/latest). It was captured in engine and set to the song **Ams**. It shows the town by day and by night, in clear weather and in the rain, the station and the Motomachi streets with their residents, a few interiors, and two stretches of rhythm play.
+Kiyoame is built around a harbour town of approximately 470 × 420 m, within a world map of roughly 1 × 1 km. The city extends into hills, villages, farmland and coastal infrastructure.
+
+- **Six railway districts and 34 passenger stations:** elevated, underground and surface routes connect the city and its surroundings. Players board trains, travel between stations and alight to explore new areas.
+- **2,875 planned building lots:** streets, parcels and neighbourhood layouts follow the coastline, river and terrain. The world includes shopping streets, narrow residential lanes, bridges, expressways and rural settlements.
+- **Progressive discovery:** the story opens access to new districts. Alighting or visiting a station reveals its surrounding streets; simply passing through does not unlock the area.
+- **Navigation:** a live minimap and city map provide route guidance across streets, pavements, station stairs and transfers.
+- **Presentation:** a custom toon shader, changing daylight and weather, left-hand road traffic, working trains and district-specific ambient soundscapes establish the visual and acoustic character of the city.
 
 | | | |
 |---|---|---|
-| ![City flight](media/city-flight.jpg) | ![Record shop in the rain](media/record-shop-rain.jpg) | ![Motomachi at dusk](media/motomachi-dusk.jpg) |
+| ![Harbour and city](media/city-flight.jpg) | ![Record shop in the rain](media/record-shop-rain.jpg) | ![Motomachi at dusk](media/motomachi-dusk.jpg) |
 | ![Underground shopping street](media/underground.jpg) | ![AME BAR](media/ame-bar.jpg) | ![Night bay](media/night-bay.jpg) |
 
-## Web prototype
+*Images are from the earlier showcase build.*
 
-![Rhythm play](media/rhythm-1.jpg)
+## Rhythm gameplay
 
-The rhythm mode as a single web page, with two songs: **Kiyoame Theme** (120 BPM, about 1:30) and **Ams** (136 BPM, about 2:30).
+![Trackless rhythm gameplay](media/rhythm-1.jpg)
 
-### Start playing
+The rhythm system uses a continuous horizontal playfield with two overlapping note layers, rather than fixed lanes. Notes occupy variable-width regions across 24 cells and converge on a shared judgement line. The system supports taps, holds, slides, drags, flows, Ex notes and linked pairs across layers.
 
-- Play online at **https://buchunneku-dot.github.io/kiyoame-demo/**.
-- Or download this repository and open [`play/index.html`](play/index.html) in a desktop or mobile browser. Kiyoame Theme is built into the page, so it plays with no server or install. Ams loads from `play/song/ams.mp3`, so play it online or through a local web server. The editor loads both songs from `play/song/` the same way.
-- Chrome, Edge, Firefox and Safari all work. Play in landscape, and use headphones if you can. Start switches the page to fullscreen; leaving fullscreen pauses the song.
+Judgement is driven by the song timeline and timestamped pointer events. The Unity implementation uses `AudioSettings.dspTime` and scheduled audio playback, with separate input and visual calibration offsets. Mouse and multitouch input are supported; pause, resume and restart are handled by the rhythm session.
 
-On the song select screen, pick a song and a chart, then press **Start**:
+The results screen reports score, combo, judgement counts, timing distribution, early/late bias and performance by section and note type.
 
-| Song | Chart | Notes | For |
-|---|---|---|---|
-| Kiyoame Theme | **Standard** | 247 | A first play: the melody plus light decoration. |
-| Kiyoame Theme | **Showcase** | 351 | The full arrangement: chords, short stairs, hand-to-hand runs and sixteenths in the choruses. |
-| Ams | **Standard** | 454 | Kicks and snares in eighths, holds in the quiet parts, slides before the last drop. |
-| Ams | **Showcase** | 620 | Denser drops with sixteenth pairs and hand-to-hand runs into each drop. |
-
-### Controls
-
-The game uses a **mouse or a touch screen**. There is no keyboard input.
-
-- The field is one wide strip with no lanes, split into **24 cells** across. A note covers a range of cells, and you hit it by touching anywhere inside that range when it reaches the **judgement line** at the bottom.
-- Notes fall on **two layers**: the lower layer (pink) usually carries the melody, and the upper layer (teal) carries the arrangement around it. Both layers meet at the same line, so you play them with the same hand movements.
-- With a mouse you have one "finger". With a touch screen you can use as many fingers as you like. No chart ever needs more than two at once.
-
-### Notes
-
-| Note | What to do |
-|---|---|
-| **Tap** | Press when it reaches the line. |
-| **Hold** | Press at the start and keep a finger inside the range until the end. You can switch fingers or slide around, as long as one stays inside. |
-| **Slide** | Like a Hold, but the range moves. Follow it. |
-| **Drag** (yellow) | Just touch it. A finger resting or sweeping through the range counts, and every touch is PERFECT. |
-| **Flow** | A long band scored in ticks. Keep a finger inside it; on the scrub kind, rub back and forth across it. |
-| **Ex** notes (gold outline) | Ex Tap, Ex Hold, Ex Slide and Ex Flow work like the plain notes, but any hit within 100 ms either way is PERFECT. |
-| **Linked pair** | Two notes at the same moment, one on each layer, joined by a yellow line. Hit both. |
-
-### Judgement and score
-
-| Grade | Timing |
-|---|---|
-| PERFECT | within ±40 ms |
-| GREAT | within ±70 ms |
-| GOOD | 70–100 ms late |
-| MISS | more than 100 ms late, or not hit |
-
-There is no early GOOD or early MISS: a touch more than 70 ms before a note is ignored, and a finger already resting on a tap before its window opens does not take it. Pressing a Hold, Slide or Flow early never misses: the start is GREAT when its window opens (PERFECT for Ex notes). When two notes' timing windows overlap, a touch goes to the note it would grade higher. A finger that lands up to one cell outside a note still hits it, unless it is resting on another note that is coming up.
-
-Holds and Slides are judged at the start like a tap, then at a checkpoint every eighth note (every sixteenth under 120 BPM). Each checkpoint is PERFECT if a finger was inside within the last 50 ms, GREAT within 100 ms, GOOD within 150 ms, and MISS otherwise. There is no judgement on release, and missing the start does not end the note: keep holding and the checkpoints still count.
-
-The score goes up to 1,000,000. The result screen shows accuracy, max combo and the grade counts for each layer, then a timing histogram (average offset, spread, FAST and SLOW), accuracy across the song by section, results by note type, and short findings such as a steady late bias or the weakest section.
-
-The full rule set, including conflict rules and every note type, is in [Judgement and Scoring](docs/JudgementAndScoring.md). All timing values live in one file, `src/judgement-config.js`.
-
-### Settings
-
-- **Scroll speed** from 1.0 to 20.0, set separately for the upper and lower layers, or locked together.
-- **Background**: mist or dark.
-- **Touch area**: only near the line, the lower half of the screen, or the full screen.
-- **Grid lines**: lane width, every cell, or off.
-- **Auto play**: watch a chart played perfectly.
-
-### Chart editor
+## Chart editor
 
 ![Chart editor](media/chart-editor.jpg)
 
-[`play/editor.html`](play/editor.html) is a desktop chart editor for both layers: place and edit every note type on a beat grid, link pairs, play the song with hit sounds, and test the chart in the game from any point. It runs the game's own validation, chart check and auto play after every edit and outlines the notes with problems. See [Chart Editor](docs/ChartEditor.md).
+The desktop browser editor supports both layers and all note types. Charts can be authored and imported, edited on a beat grid, previewed with audio and hit sounds, and tested from arbitrary positions.
 
-## Documents
+The editor runs the rhythm engine's chart validation and autoplay checks as the chart changes, highlighting invalid or problematic notes. This makes the editor a practical tool for chart authoring, iteration and rule verification.
+
+[Chart editor documentation](docs/ChartEditor.md) · [Chart format and validation](docs/ChartValidation.md)
+
+## Technical architecture
+
+| System | Implementation |
+|---|---|
+| Procedural city generation | A reproducible city-planning pipeline generates roads, railway routes, building parcels, land use and terrain-aware layouts. |
+| Runtime world loading | Windows builds precompute the static city geometry, city index and walking graph. Runtime loads nearby street detail and maintains live traffic, railway and shop systems. |
+| World navigation | Street-level routing, station access points and map discovery support walking and railway travel without rebuilding the world when switching game modes. |
+| Rhythm engine | Judgement rules, session state, audio timeline, native input and presentation are separate modules. Unity rule outcomes are checked against the web reference. |
+| Automated verification | Rule-boundary tests cover chart validation, judgement, input, timing and result analysis. Unity smoke checks exercise exploration, navigation, travel and packaged Windows builds; timing checks cover frame stalls, input timestamps, audio transport and pause/restart. |
+
+## Demos and development status
+
+| Artifact | Scope |
+|---|---|
+| Current Unity / Windows prototype | December 2026. City exploration, railway travel, story interactions and integrated rhythm gameplay. A current desktop build is not distributed through this repository yet. |
+| [November in-engine video](https://github.com/buchunneku-dot/kiyoame-demo/releases/tag/v0.1-demo) | An earlier 90-second demonstration of the harbour town, weather, lighting, interiors and rhythm gameplay. |
+| [Browser rhythm prototype](https://buchunneku-dot.github.io/kiyoame-demo/) | The earlier standalone rhythm system, with two original songs and Standard/Showcase charts for each. |
+| [Browser chart editor](https://buchunneku-dot.github.io/kiyoame-demo/play/editor.html) | Chart authoring, validation, preview and playtesting for the standalone rhythm prototype. |
+
+The Unity prototype is under active development. The browser demo is a separate implementation of the rhythm mode, not a web build of the full city. Story content, environment detail and release packaging are still being developed.
+
+### Try the browser prototype locally
+
+Open [`play/index.html`](play/index.html) or serve this repository locally to load both songs and use the editor:
+
+```sh
+python -m http.server
+```
+
+Visit `http://localhost:8000/play/index.html` to play or `http://localhost:8000/play/editor.html` to edit charts. Use a mouse or touch screen in landscape. The original browser charts are designed for at most two simultaneous touches.
+
+| Song | BPM | Standard notes | Showcase notes |
+|---|---:|---:|---:|
+| Kiyoame Theme | 120 | 247 | 351 |
+| Ams | 136 | 454 | 620 |
+
+## Technical documentation
+
+The following documents describe the standalone browser rhythm system and its test suite.
 
 | Document | Content |
 |---|---|
-| [Game Overview](docs/GameOverview.md) | Concept, pillars, the town and the rhythm mode, session flow |
-| [Core Gameplay](docs/CoreGameplay.md) | Field, layers, note types, charts, results, settings |
-| [Judgement and Scoring](docs/JudgementAndScoring.md) | Timing windows, rules per note type, conflict rules, score formula |
-| [Boundary Test Report](docs/BoundaryTestReport.md) | Every rule edge with its expected and actual result |
-| [Chart Validation](docs/ChartValidation.md) | Chart format, validation errors, chart warnings, authoring rules |
-| [Chart Editor](docs/ChartEditor.md) | Making, checking and testing charts |
+| [Game Overview](docs/GameOverview.md) | Original concept and design pillars |
+| [Core Gameplay](docs/CoreGameplay.md) | Field, layers, note types, charts, results and settings |
+| [Judgement and Scoring](docs/JudgementAndScoring.md) | Timing windows, conflict resolution and scoring rules |
+| [Boundary Test Report](docs/BoundaryTestReport.md) | Expected and actual outcomes at rule boundaries |
+| [Chart Validation](docs/ChartValidation.md) | Chart format, validation errors and authoring rules |
+| [Chart Editor](docs/ChartEditor.md) | Chart creation, checks and testing |
 
-## Repository layout
-
-```
-play/index.html    the playable page
-play/editor.html   the chart editor
-src/               the same page as separate files, plus tests
-docs/              rule documents and test reports
-media/             images for this README
+```text
+play/    Standalone browser game and chart editor
+src/     Browser implementation, build script and tests
+docs/    Rhythm system specifications and test reports
+media/   Showcase images
 ```
 
-To work from the separate files, serve the repository over http (for example `python -m http.server`) and open `src/trackless.html` or `src/editor.html`. To rebuild `play/` from `src/`:
+Rebuild the browser pages with `python src/build.py`. Run the test suite using Node.js 18 or later:
 
-```
-python src/build.py
-```
-
-To run the tests (Node.js 18 or later):
-
-```
+```sh
 node src/tests/judgement-rules.test.js
 node src/tests/trackless-core.test.js
 node src/tests/song.test.js
@@ -129,7 +114,7 @@ node src/tests/editor-model.test.js
 node src/tests/result-analysis.test.js
 ```
 
-`node src/tests/judgement-rules.test.js --report` also rewrites [docs/BoundaryTestReport.md](docs/BoundaryTestReport.md).
+Use `node src/tests/judgement-rules.test.js --report` to regenerate the boundary test report.
 
 ## Music
 
